@@ -9,6 +9,7 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+<<<<<<< HEAD
 ```{r}
 QUICK <- data.frame(Name=c("Simon","Martin"),Loves.Statistics=c(TRUE,TRUE),Statistics.Rating=c(2,2),Outcome=c(76.88,45+1/9))
 install.packages("kableExtra",repos="https://cran.r-project.org")
@@ -20,14 +21,26 @@ kable(QUICK)
 
 ```
 ## R Markdown
+=======
+>>>>>>> e4a4587c344047160edc93ace20acfccab44edb5
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
 
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-```{r cars}
-summary(cars)
+```{r}
+mydataframe <- data.frame(Name=c("Daniel","Anisha", "Samuel"),
+                    Loves.Statistics=c(TRUE,TRUE,FALSE),
+                    Statistics.Rating=c(2,2,4),
+                    Outcome=c(76.88,45.59,22.56))
+table(mydataframe)
 ```
+
+```{r}
+install.packages("kableExtra", repos = "http://cran.us.r-project.org")
+library(kableExtra)
+kable_styling(kable(mydataframe,format="html",booktabs=TRUE))
+```
+
+
+
 
 ## Including Plots
 
