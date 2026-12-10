@@ -19,6 +19,15 @@ mydataframe <- data.frame(Name=c("Daniel","Anisha", "Samuel"),
 table(mydataframe)
 ```
 
+```{r}
+install.packages("kableExtra", repos = "http://cran.us.r-project.org")
+library(kableExtra)
+kable_styling(kable(mydataframe,format="html",booktabs=TRUE))
+```
+
+
+
+
 ## Including Plots
 
 You can also embed plots, for example:
