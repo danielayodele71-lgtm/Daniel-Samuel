@@ -9,6 +9,16 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+```{r}
+QUICK <- data.frame(Name=c("Simon","Martin"),Loves.Statistics=c(TRUE,TRUE),Statistics.Rating=c(2,2),Outcome=c(76.88,45+1/9))
+install.packages("kableExtra",repos="https://cran.r-project.org")
+library(kableExtra)
+kable_styling(kable(QUICK,format="html",booktabs=TRUE))
+kable(QUICK)
+
+
+
+```
 ## R Markdown
 
 This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
