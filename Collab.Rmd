@@ -7,6 +7,31 @@ output: html_document
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+
+#More complicated objects
+install.packages("sjPlot",repos ="https://cran.r-project.org")
+library(sjPlot)
+data("mtcars")
+MOD <- lm(mpg ~ cyl + hp + wt, data = mtcars) 
+tab_model(MOD)
+tab_model(MOD,collapse.ci=TRUE,linebreak=TRUE)
+plot_model(MOD)
+
+#you can do it yourself
+format(confint(MOD),nsmall=2,digits=1)
+apply(format(confint(MOD),nsmall=2,digits=1),1,paste,collapse=",")
+paste("(",apply(format(confint(MOD),nsmall=2,digits=1),1,paste,collapse=","),")")
+
+format(coef(MOD),nsmall=2,digits=1)
+paste(format(coef(MOD),nsmall=2,digits=1),"(",apply(format(confint(MOD),nsmall=2,digits=1),1,paste,collapse=","),")")
+MY.OUTPUT <- data.frame(Variable=names(coef(MOD)),
+                        Estimate=paste(format(coef(MOD),nsmall=2,digits=1),"(",apply(format(confint(MOD),nsmall=2,digits=1),1,paste,collapse=","),")"))
+install.packages(c("knitr","kableExtra"),repos = "https://cran.r-project.org")
+
+library(knitr)
+library(kableExtra)
+kable(MY.OUTPUT)
+
 ```
 
 <<<<<<< HEAD
@@ -16,8 +41,54 @@ install.packages("kableExtra",repos="https://cran.r-project.org")
 library(kableExtra)
 kable_styling(kable(QUICK,format="html",booktabs=TRUE))
 kable(QUICK)
+write.csv(QUICK,file="",quote=FALSE,row.names=FALSE)
+
+TROUBLE<-data.frame(Name=c("White, Simon","Law,Martin"),Loves.Statistics=c(TRUE,TRUE),Statistics.Rating=c(2,2),Outcome=c(76.88,45+1/9)) #
+
+write.csv(TROUBLE,file="",quote=FALSE,row.names = FALSE) # It caused troubles as there are many row entries, exceeding columns
+write.table(TROUBLE, file="",quote=FALSE,row.names = FALSE,sep="|") #not working;it's a bit messy
+
+write.csv(QUICK,file="QUICK.csv")
+write.csv(QUICK, file = "QUICK.csv", row.names = FALSE)
 
 
+##exercises 3
+set.seed(123)
+LENGTH <- 23
+TABLE <- data.frame(Region=sample(LETTERS,LENGTH,TRUE),SubRegion=sample(letters,LENGTH,TRUE),Population=rpois(LENGTH,6000),Deaths=rnbinom(LENGTH,60,0.8))
+
+TABLE$Rate <- TABLE$Deaths / TABLE$Population
+write.csv(TABLE,file="TABLE.csv")
+TABLE$Rate<-TABLE$Rate*1000
+TABLE$Rate<-format(round(TABLE$Rate,2),nsmall=2)
+write.csv(TABLE,file="TABLE.csv")
+write.csv(TABLE,file="TABLE.csv")
+TABLE1<-TABLE
+TABLE2<-format(TABLE1$Population,big.mark =",",scientific=FALSE) #it can separate numbers with comma ","
+write.csv(TABLE2,file="TABLE2.csv")
+help(format)
+format( 1.24444 )
+format( 16241.24444,digits=5)
+round(1.24444,digits=2)
+TABLE1$Population<-format(TABLE1$Population,digits = 2,big.mark = ",")
+write.csv(TABLE1,file="Table1.csv")
+print(TABLE1$Population[1])
+TABLE1$Population <- gsub("'", ",", TABLE1$Population) #global substitution to replace ' with ,
+#sort table based on columns
+VECTOR <- c(1.2, 3, 4, 10, 1, 2, 1)
+sort(VECTOR) #Ascending orders from least to uhigher, while keeping consistency in one decimal number
+rank(VECTOR) #Keeps it where it is, but it ranks of each in its original position
+order(VECTOR) #the row where they numbers ( in ascending order) are
+
+order(VECTOR)
+VECTOR[ order(VECTOR) ] #similar to sort
+VECTOR[ order(VECTOR,decreasing=TRUE) ]
+
+#table object
+TABLE2<-TABLE1[order(TABLE1$Rate,decreasing=TRUE),]
+
+TABLE2$Population<-format(TABLE2$Population,big.mark=",")
+rank(TABLE1$Population)
 
 ```
 ## R Markdown
@@ -47,7 +118,6 @@ kable_styling(kable(mydataframe,format="html",booktabs=TRUE))
 You can also embed plots, for example:
 
 ```{r pressure, echo=FALSE}
-plot(pressure)
 ```
 
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
